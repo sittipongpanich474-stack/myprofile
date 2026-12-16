@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account in the factory system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number", "description": "Numeric User ID" },
+        "username": { "type": "string", "description": "Login username" },
+        "password": { "type": "string", "description": "Login password" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "description": "Email address", "format": "email" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "Role permission" },
+        "active": { "type": "boolean", "description": "Account status active" },
+        "department": { "type": "string", "description": "Department or company note" },
+        "avatar": { "type": "string", "description": "Avatar URL" }
+      },
+      "required": ["id", "username", "name", "role", "active"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer contact and order history summary",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "name": { "type": "string" },
+        "channel": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "orderCount": { "type": "number" },
+        "totalSpend": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "lastOrderDate": { "type": "string" },
+        "address": { "type": "string" }
+      },
+      "required": ["id", "name", "phone", "status"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "no": { "type": "string" },
+        "customer": { "type": "string" },
+        "customerId": { "type": "number" },
+        "userId": { "type": "number" },
+        "userUsername": { "type": "string" },
+        "product": { "type": "string" },
+        "productId": { "type": "number" },
+        "qty": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["รอดำเนินการ", "กำลังจัดเตรียม", "เสร็จสิ้น", "ยกเลิก"] },
+        "note": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "taxInvoiceRequested": { "type": "boolean" },
+        "paymentMethod": { "type": "string" },
+        "items": { "type": "array" },
+        "paymentSlip": { "type": "string" },
+        "paymentSlipDate": { "type": "string" }
+      },
+      "required": ["id", "no", "customer", "totalPrice", "status", "date"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Factory inventory product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "price": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "dimensions": { "type": "string" },
+        "coveragePerM2": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "zone": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "sku", "stock", "price"]
+    },
+    "FactorySettings": {
+      "title": "FactorySettings",
+      "description": "Factory general info and bank accounts",
+      "type": "object",
+      "properties": {
+        "company": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "taxId": { "type": "string" },
+        "warehouseCapacityUnits": { "type": "number" },
+        "promptPayId": { "type": "string" },
+        "bankAccountName": { "type": "string" },
+        "bankAccountNumber": { "type": "string" },
+        "bankName": { "type": "string" }
+      },
+      "required": ["company", "phone", "taxId"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "entity": "User",
+      "description": "Collection of all authorized users across devices"
+    },
+    "customers": {
+      "entity": "Customer",
+      "description": "Collection of customer profiles"
+    },
+    "orders": {
+      "entity": "Order",
+      "description": "Collection of factory orders"
+    },
+    "products": {
+      "entity": "Product",
+      "description": "Collection of inventory products"
+    },
+    "transactions": {
+      "entity": "Transaction",
+      "description": "Stock movements in and out"
+    },
+    "settings": {
+      "entity": "FactorySettings",
+      "description": "Singleton doc for factory configurations"
+    }
+  }
+}

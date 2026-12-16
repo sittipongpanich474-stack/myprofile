@@ -1,0 +1,6 @@
+{
+  "name": "เกียรติสุวรรณ์ กระเบื้องดินเผา",
+  "description": "ระบบบริหารจัดการคลังสินค้าและคำสั่งซื้อ โรงงานกระเบื้องดินเผาเกียรติสุวรรณ์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
